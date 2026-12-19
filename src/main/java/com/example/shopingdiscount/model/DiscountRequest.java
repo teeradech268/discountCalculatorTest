@@ -13,9 +13,9 @@ public record DiscountRequest(
 
         @NotEmpty(message = "items must not be empty")
         @Valid
-        List<CartItemRequest> items,
+        List<@NotNull CartItemRequest> items,
 
         @Valid
-        List<CampaignRequest> campaigns
+        List<@NotNull CampaignRequest> campaigns
 ) {
 }
