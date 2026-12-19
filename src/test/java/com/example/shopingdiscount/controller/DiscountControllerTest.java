@@ -67,6 +67,26 @@ class DiscountControllerTest {
     }
 
     @Test
+    void calculate_nullItem_returns400() throws Exception {
+        mockMvc.perform(post("/api/discount/calculate")
+                        .contentType(APPLICATION_JSON)
+                        .content("""
+                                {"items":[null],"campaigns":[]}
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void calculate_nullCampaign_returns400() throws Exception {
+        mockMvc.perform(post("/api/discount/calculate")
+                        .contentType(APPLICATION_JSON)
+                        .content("""
+                                {"items":[{"name":"Shirt","category":"CLOTHING","unitPrice":350}],"campaigns":[null]}
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void calculate_emptyItems_returns400() throws Exception {
         String requestBody = """
                 {"items": [], "campaigns": []}
